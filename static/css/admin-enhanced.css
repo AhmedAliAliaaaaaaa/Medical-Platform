@@ -119,6 +119,20 @@
   min-height: 100vh;
 }
 
+/* Use only the unified admin sidebar; hide duplicated legacy sidebars
+   inside admin page content and expand old two-column layouts. */
+.admin-page-content > .container-fluid > .row > .col-md-3,
+.admin-page-content > .container-fluid > .row > .col-lg-3 {
+  display: none;
+}
+
+.admin-page-content > .container-fluid > .row > .col-md-9,
+.admin-page-content > .container-fluid > .row > .col-lg-9 {
+  width: 100%;
+  max-width: 100%;
+  flex: 0 0 100%;
+}
+
 /* Cards */
 .admin-card {
   background: var(--admin-card-bg);

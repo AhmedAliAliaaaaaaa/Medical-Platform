@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../../../services/doctor_api_service.dart';
-import '../../../services/api_service.dart';
 
 class EarningsScreen extends StatefulWidget {
   const EarningsScreen({super.key});
@@ -11,10 +10,8 @@ class EarningsScreen extends StatefulWidget {
 
 class _EarningsScreenState extends State<EarningsScreen> {
   Map<String, dynamic>? _earnings;
-  List<dynamic>? _completedCases;
   bool _loading = true;
   String? _error;
-  double _totalEarnings = 0.0;
 
   @override
   void initState() {
@@ -32,26 +29,8 @@ class _EarningsScreenState extends State<EarningsScreen> {
       // جلب بيانات الأرباح
       final earningsData = await DoctorApiService.getEarnings();
 
-      // جلب الحالات المكتملة لحساب الأرباح الإجمالية
-      final casesData = await ApiService.getDoctorCompletedCases();
-
-      // حساب إجمالي الأرباح من الحالات المكتملة
-      double total = 0.0;
-      for (var caseItem in casesData) {
-        if (caseItem is Map<String, dynamic>) {
-          final price = caseItem['price'] ?? caseItem['fee'] ?? 0;
-          if (price is num) {
-            total += price.toDouble();
-          } else if (price is String) {
-            total += double.tryParse(price) ?? 0.0;
-          }
-        }
-      }
-
       setState(() {
         _earnings = earningsData;
-        _completedCases = casesData;
-        _totalEarnings = total;
         _loading = false;
       });
     } catch (e) {
@@ -84,7 +63,6 @@ class _EarningsScreenState extends State<EarningsScreen> {
                   child: ListView(
                     padding: const EdgeInsets.all(16),
                     children: [
-                      // بطاقة إجمالي الأرباح المحسوبة من الحالات
                       Card(
                         elevation: 4,
                         margin: const EdgeInsets.only(bottom: 16),
@@ -102,7 +80,7 @@ class _EarningsScreenState extends State<EarningsScreen> {
                                   Icon(Icons.monetization_on, color: Colors.green, size: 28),
                                   SizedBox(width: 12),
                                   Text(
-                                    'إجمالي الأرباح من الاستشارات',
+                                    'إجمالي الأرباح',
                                     style: TextStyle(
                                       fontSize: 18,
                                       fontWeight: FontWeight.bold,
@@ -113,7 +91,7 @@ class _EarningsScreenState extends State<EarningsScreen> {
                               ),
                               const SizedBox(height: 16),
                               Text(
-                                '${_totalEarnings.toStringAsFixed(2)} ريال',
+                                '${_earnings?['total_earnings'] ?? 0} ريال',
                                 style: const TextStyle(
                                   fontSize: 24,
                                   fontWeight: FontWeight.bold,
@@ -121,7 +99,7 @@ class _EarningsScreenState extends State<EarningsScreen> {
                               ),
                               const SizedBox(height: 8),
                               Text(
-                                'من ${_completedCases?.length ?? 0} حالة مكتملة',
+                                'من قاعدة بيانات المنصة',
                                 style: TextStyle(
                                   fontSize: 14,
                                   color: Colors.grey.shade600,
@@ -151,11 +129,23 @@ class _EarningsScreenState extends State<EarningsScreen> {
                         trailing: Text('${_earnings?['pending_balance'] ?? 0}'),
                       ),
                       const Divider(),
+                      const Divider(),
                       const ListTile(
                         leading: Icon(Icons.payment_outlined),
-                        title: Text('آخر عمليات السحب'),
-                        subtitle: Text('سيتم عرضها هنا عند ربط الخدمة'),
+                        title: Text('طلبات السحب'),
                       ),
+                      ...((_earnings?['withdrawals'] as List<dynamic>?) ?? [])
+                          .map((withdrawal) => ListTile(
+                                leading: const Icon(Icons.receipt_long),
+                                title: Text(
+                                  '${withdrawal['amount'] ?? 0} ريال',
+                                ),
+                                subtitle: Text(
+                                  withdrawal['status_display'] ??
+                                      withdrawal['status'] ??
+                                      '',
+                                ),
+                              )),
                     ],
                   ),
                 ),

@@ -311,7 +311,7 @@ class AppThemes {
         vertical: AppConstants.smallSpacing,
       ),
     ),
-    cardTheme: CardTheme(
+    cardTheme: CardThemeData(
       elevation: AppConstants.lowElevation,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppConstants.mediumRadius),

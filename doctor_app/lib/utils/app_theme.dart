@@ -216,7 +216,7 @@ class AppTheme {
     bottomNavigationBarTheme: bottomNavTheme,
     elevatedButtonTheme: ElevatedButtonThemeData(style: primaryButtonStyle),
     outlinedButtonTheme: OutlinedButtonThemeData(style: outlineButtonStyle),
-    cardTheme: CardTheme(
+    cardTheme: CardThemeData(
       color: white,
       elevation: 4,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),

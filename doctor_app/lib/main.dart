@@ -5,7 +5,7 @@ import 'screens/auth/login_screen.dart';
 import 'utils/app_theme.dart';
 import 'providers/language_provider.dart';
 import 'providers/auth_provider.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'l10n/app_localizations.dart';
 import 'screens/splash/unified_splash_screen.dart';
 
 void main() async {
@@ -99,7 +99,7 @@ class DoctorApp extends StatelessWidget {
                   horizontal: 16,
                 ),
               ),
-              cardTheme: CardTheme(
+              cardTheme: CardThemeData(
                 elevation: 4,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16),
