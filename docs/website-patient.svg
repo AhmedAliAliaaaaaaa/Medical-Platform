@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1800" viewBox="0 0 1000 1800">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L9,3 L0,6 Z" fill="#6f665d"/>
+    </marker>
+    <style>
+      text { font-family: Arial, sans-serif; text-anchor: middle; }
+      .title { font-size: 28px; font-weight: bold; fill: #24211f; }
+      .root { fill: #315b73; stroke: #244556; }
+      .section { fill: #806f5a; stroke: #665846; }
+      .page { fill: #eee9e2; stroke: #a79c8e; }
+      .node { stroke-width: 2; }
+      .white { fill: #fff; font-size: 16px; font-weight: bold; }
+      .dark { fill: #2d2925; font-size: 14px; font-weight: bold; }
+      .line { fill: none; stroke: #6f665d; stroke-width: 2; marker-end: url(#arrow); }
+      .trunk { fill: none; stroke: #6f665d; stroke-width: 2; }
+    </style>
+  </defs>
+
+  <rect width="1000" height="1800" fill="#fff"/>
+  <text x="500" y="42" class="title">هيكل المعلومات — قسم المريض في الموقع الإلكتروني</text>
+  <rect x="25" y="65" width="950" height="1700" fill="none" stroke="#262321" stroke-width="2"/>
+
+  <rect x="350" y="90" width="300" height="52" rx="8" class="root node"/>
+  <text x="500" y="123" class="white">موقع المنصة الطبية</text>
+  <path class="line" d="M500 142 V178"/>
+  <rect x="350" y="178" width="300" height="54" rx="8" class="section node"/>
+  <text x="500" y="212" class="white">لوحة تحكم المريض</text>
+
+  <path class="trunk" d="M500 232 V265 H145 V1720"/>
+
+  <path class="line" d="M145 327 H200"/>
+  <rect x="200" y="300" width="230" height="54" rx="8" class="section node"/>
+  <text x="315" y="334" class="white">إنشاء حالة</text>
+  <path class="line" d="M430 327 H600"/>
+  <rect x="600" y="300" width="300" height="54" rx="7" class="page node"/>
+  <text x="750" y="334" class="dark">نموذج الحالة</text>
+  <path class="line" d="M750 354 V370"/>
+  <rect x="600" y="370" width="300" height="54" rx="7" class="page node"/>
+  <text x="750" y="404" class="dark">اختيار الطبيب</text>
+  <path class="line" d="M750 424 V440"/>
+  <rect x="600" y="440" width="300" height="54" rx="7" class="page node"/>
+  <text x="750" y="474" class="dark">تأكيد اختيار الطبيب</text>
+  <path class="line" d="M750 494 V510"/>
+  <rect x="600" y="510" width="300" height="54" rx="7" class="page node"/>
+  <text x="750" y="544" class="dark">الدفع</text>
+
+  <path class="line" d="M145 647 H200"/>
+  <rect x="200" y="620" width="230" height="54" rx="8" class="section node"/>
+  <text x="315" y="654" class="white">حالاتي</text>
+  <path class="line" d="M430 647 H600"/>
+  <rect x="600" y="620" width="300" height="54" rx="7" class="page node"/>
+  <text x="750" y="654" class="dark">جميع الحالات</text>
+  <path class="line" d="M750 674 V690"/>
+  <rect x="600" y="690" width="300" height="54" rx="7" class="page node"/>
+  <text x="750" y="724" class="dark">تفاصيل الحالة</text>
+  <path class="line" d="M750 744 V760"/>
+  <rect x="600" y="760" width="300" height="54" rx="7" class="page node"/>
+  <text x="750" y="794" class="dark">تقييم الطبيب</text>
+
+  <path class="line" d="M145 897 H200"/>
+  <rect x="200" y="870" width="230" height="54" rx="8" class="section node"/>
+  <text x="315" y="904" class="white">ردود الأطباء</text>
+  <path class="line" d="M430 897 H600"/>
+  <rect x="600" y="870" width="300" height="54" rx="7" class="page node"/>
+  <text x="750" y="904" class="dark">عرض ردود الأطباء</text>
+  <path class="line" d="M750 924 V940"/>
+  <rect x="600" y="940" width="300" height="54" rx="7" class="page node"/>
+  <text x="750" y="974" class="dark">تفاصيل الحالة والرد</text>
+
+  <path class="line" d="M145 1077 H200"/>
+  <rect x="200" y="1050" width="230" height="54" rx="8" class="section node"/>
+  <text x="315" y="1084" class="white">الإشعارات</text>
+  <path class="line" d="M430 1077 H600"/>
+  <rect x="600" y="1050" width="300" height="54" rx="7" class="page node"/>
+  <text x="750" y="1084" class="dark">قائمة الإشعارات</text>
+  <path class="line" d="M750 1104 V1120"/>
+  <rect x="600" y="1120" width="300" height="54" rx="7" class="page node"/>
+  <text x="750" y="1154" class="dark">الحالة المرتبطة بالإشعار</text>
+
+  <path class="line" d="M145 1257 H200"/>
+  <rect x="200" y="1230" width="230" height="54" rx="8" class="section node"/>
+  <text x="315" y="1264" class="white">الملف الشخصي</text>
+  <path class="line" d="M430 1257 H600"/>
+  <rect x="600" y="1230" width="300" height="54" rx="7" class="page node"/>
+  <text x="750" y="1264" class="dark">بيانات الحساب</text>
+
+  <path class="line" d="M145 1347 H200"/>
+  <rect x="200" y="1320" width="230" height="54" rx="8" class="section node"/>
+  <text x="315" y="1354" class="white">الشكاوى</text>
+  <path class="line" d="M430 1347 H600"/>
+  <rect x="600" y="1320" width="300" height="54" rx="7" class="page node"/>
+  <text x="750" y="1354" class="dark">إرسال شكوى</text>
+
+  <path class="line" d="M145 1437 H200"/>
+  <rect x="200" y="1410" width="230" height="54" rx="8" class="section node"/>
+  <text x="315" y="1444" class="white">روابط الموقع العامة</text>
+  <path class="line" d="M430 1437 H600"/>
+  <rect x="600" y="1410" width="300" height="54" rx="7" class="page node"/>
+  <text x="750" y="1444" class="dark">الرئيسية</text>
+  <path class="line" d="M750 1464 V1480"/>
+  <rect x="600" y="1480" width="300" height="54" rx="7" class="page node"/>
+  <text x="750" y="1514" class="dark">من نحن</text>
+  <path class="line" d="M750 1534 V1550"/>
+  <rect x="600" y="1550" width="300" height="54" rx="7" class="page node"/>
+  <text x="750" y="1584" class="dark">اتصل بنا</text>
+  <path class="line" d="M750 1604 V1620"/>
+  <rect x="600" y="1620" width="300" height="54" rx="7" class="page node"/>
+  <text x="750" y="1654" class="dark">الأسئلة الشائعة</text>
+  <path class="line" d="M750 1674 V1690"/>
+  <rect x="600" y="1690" width="300" height="54" rx="7" class="page node"/>
+  <text x="750" y="1724" class="dark">تسجيل الخروج</text>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="920" viewBox="0 0 1400 920">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#6f665d"/></marker>
+    <style>
+      text{font-family:Arial,sans-serif;text-anchor:middle}.title{font-size:28px;font-weight:bold;fill:#24211f}.root{fill:#315b73;stroke:#244556}.section{fill:#806f5a;stroke:#665846}.page{fill:#eee9e2;stroke:#a79c8e}.n{stroke-width:2}.w{fill:#fff;font-size:17px;font-weight:bold}.d{fill:#2d2925;font-size:14px;font-weight:bold}.l{fill:none;stroke:#6f665d;stroke-width:2;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1400" height="920" fill="#fff"/>
+  <text x="700" y="42" class="title">مخطط Website-Admin</text>
+  <rect x="30" y="70" width="1340" height="800" fill="none" stroke="#262321" stroke-width="2"/>
+
+  <rect x="580" y="100" width="240" height="52" rx="8" class="root n"/>
+  <text x="700" y="132" class="w">Website-Admin</text>
+  <path class="l" d="M700 152V195H140V240"/>
+  <path class="l" d="M700 152V195H350V240"/>
+  <path class="l" d="M700 152V195H560V240"/>
+  <path class="l" d="M700 152V195H770V240"/>
+  <path class="l" d="M700 152V195H980V240"/>
+  <path class="l" d="M700 152V195H1190V240"/>
+
+  <rect x="70" y="240" width="140" height="46" rx="8" class="section n"/><text x="140" y="269" class="w">لوحة التحكم</text>
+  <rect x="280" y="240" width="140" height="46" rx="8" class="section n"/><text x="350" y="269" class="w">المستخدمون</text>
+  <rect x="490" y="240" width="140" height="46" rx="8" class="section n"/><text x="560" y="269" class="w">الأطباء</text>
+  <rect x="700" y="240" width="140" height="46" rx="8" class="section n"/><text x="770" y="269" class="w">الحالات</text>
+  <rect x="910" y="240" width="140" height="46" rx="8" class="section n"/><text x="980" y="269" class="w">الردود</text>
+  <rect x="1120" y="240" width="140" height="46" rx="8" class="section n"/><text x="1190" y="269" class="w">الإشعارات</text>
+
+  <path class="l" d="M350 286V350"/><path class="l" d="M560 286V350"/><path class="l" d="M770 286V350"/><path class="l" d="M980 286V350"/><path class="l" d="M1190 286V350"/>
+  <rect x="280" y="350" width="140" height="44" rx="7" class="page n"/><text x="350" y="377" class="d">تعديل المستخدم</text>
+  <rect x="490" y="350" width="140" height="44" rx="7" class="page n"/><text x="560" y="377" class="d">تفاصيل الطبيب</text>
+  <rect x="700" y="350" width="140" height="44" rx="7" class="page n"/><text x="770" y="377" class="d">تفاصيل الحالة</text>
+  <rect x="910" y="350" width="140" height="44" rx="7" class="page n"/><text x="980" y="377" class="d">تفاصيل الرد</text>
+  <rect x="1120" y="350" width="140" height="44" rx="7" class="page n"/><text x="1190" y="377" class="d">إرسال إشعار</text>
+
+  <path class="l" d="M560 394V450"/><path class="l" d="M770 394V450"/><path class="l" d="M980 394V450"/>
+  <rect x="490" y="450" width="140" height="44" rx="7" class="page n"/><text x="560" y="477" class="d">تعديل الطبيب</text>
+  <rect x="700" y="450" width="140" height="44" rx="7" class="page n"/><text x="770" y="477" class="d">تعديل الحالة</text>
+  <rect x="910" y="450" width="140" height="44" rx="7" class="page n"/><text x="980" y="477" class="d">قائمة الردود</text>
+
+  <path class="l" d="M140 286V600H270V650"/><path class="l" d="M140 286V650H480V700"/><path class="l" d="M140 286V700H690V750"/><path class="l" d="M140 286V750H900V800"/>
+  <rect x="200" y="650" width="140" height="44" rx="7" class="page n"/><text x="270" y="677" class="d">الرسائل</text>
+  <rect x="410" y="700" width="140" height="44" rx="7" class="page n"/><text x="480" y="727" class="d">الإحصائيات</text>
+  <rect x="620" y="750" width="140" height="44" rx="7" class="page n"/><text x="690" y="777" class="d">الأرباح</text>
+  <rect x="830" y="800" width="140" height="44" rx="7" class="page n"/><text x="900" y="827" class="d">الإعدادات</text>
+</svg>

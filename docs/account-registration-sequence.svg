@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1180" viewBox="0 0 1600 1180">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#6f665d"/></marker>
+    <style>
+      text{font-family:Arial,sans-serif;text-anchor:middle}.title{font-size:28px;font-weight:bold;fill:#24211f}.head{fill:#806f5a;stroke:#665846}.box{fill:#eee9e2;stroke:#a79c8e}.n{stroke-width:2}.w{fill:#fff;font-size:16px;font-weight:bold}.d{fill:#2d2925;font-size:14px;font-weight:bold}.line{fill:none;stroke:#6f665d;stroke-width:2;marker-end:url(#arrow)}.life{stroke:#b4aaa0;stroke-width:2;stroke-dasharray:8 7}.alt{fill:#f7f2eb;stroke:#b5a693;stroke-width:2}
+    </style>
+  </defs>
+  <rect width="1600" height="1180" fill="#fff"/>
+  <text x="800" y="42" class="title">مخطط تسلسل إنشاء حساب جديد</text>
+  <rect x="35" y="70" width="1530" height="1070" fill="none" stroke="#262321" stroke-width="2"/>
+
+  <rect x="80" y="100" width="180" height="48" rx="8" class="head n"/><text x="170" y="130" class="w">المستخدم</text>
+  <rect x="370" y="100" width="180" height="48" rx="8" class="head n"/><text x="460" y="130" class="w">واجهة التسجيل</text>
+  <rect x="660" y="100" width="180" height="48" rx="8" class="head n"/><text x="750" y="130" class="w">خادم المنصة</text>
+  <rect x="950" y="100" width="180" height="48" rx="8" class="head n"/><text x="1040" y="130" class="w">قاعدة البيانات</text>
+  <rect x="1240" y="100" width="180" height="48" rx="8" class="head n"/><text x="1330" y="130" class="w">لوحة الإدارة</text>
+
+  <path class="life" d="M170 148V1080"/><path class="life" d="M460 148V1080"/><path class="life" d="M750 148V1080"/><path class="life" d="M1040 148V1080"/><path class="life" d="M1330 148V1080"/>
+  <path class="line" d="M170 190H460"/><text x="315" y="180" class="d">فتح صفحة إنشاء حساب</text>
+  <path class="line" d="M460 245H170"/><text x="315" y="235" class="d">عرض نموذج التسجيل</text>
+  <path class="line" d="M170 300H460"/><text x="315" y="290" class="d">إدخال البيانات وإرسال النموذج</text>
+  <path class="line" d="M460 355H750"/><text x="605" y="345" class="d">إرسال طلب التسجيل</text>
+  <path class="line" d="M750 410H750"/><text x="825" y="400" class="d">التحقق من الحقول وكلمة المرور</text>
+
+  <rect x="90" y="450" width="1410" height="260" rx="10" class="alt"/>
+  <text x="795" y="480" class="d">بيانات غير صحيحة أو مستخدمة مسبقاً</text>
+  <path class="line" d="M750 515H460"/><text x="605" y="505" class="d">إرجاع الأخطاء</text>
+  <path class="line" d="M460 570H170"/><text x="315" y="560" class="d">عرض الأخطاء وتصحيح البيانات</text>
+  <path class="line" d="M170 625H460"/><text x="315" y="615" class="d">إعادة إرسال البيانات</text>
+  <path class="line" d="M460 680H750"/><text x="605" y="670" class="d">إعادة التحقق</text>
+
+  <rect x="90" y="750" width="1410" height="330" rx="10" class="alt"/>
+  <text x="795" y="780" class="d">بيانات صحيحة</text>
+  <path class="line" d="M750 815H1040"/><text x="895" y="805" class="d">إنشاء حساب المستخدم</text>
+  <path class="line" d="M1040 870H750"/><text x="895" y="860" class="d">نجاح الحفظ</text>
+  <path class="line" d="M750 925H460"/><text x="605" y="915" class="d">إظهار نتيجة التسجيل</text>
+  <path class="line" d="M460 980H170"/><text x="315" y="970" class="d">الحساب جاهز لتسجيل الدخول</text>
+  <path class="line" d="M750 1035H1330"/><text x="1040" y="1025" class="d">إضافة طلب الطبيب للمراجعة عند التسجيل كطبيب</text>
+</svg>

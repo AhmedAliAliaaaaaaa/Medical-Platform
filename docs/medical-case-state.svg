@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="350" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L9,3 L0,6 Z" fill="#4a4642"/>
+    </marker>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity=".22"/>
+    </filter>
+    <style>
+      text { font-family: Arial, sans-serif; text-anchor: middle; }
+      .title { font-size: 27px; font-weight: bold; fill: #24211f; }
+      .state { fill: #cec7c0; stroke: #aaa198; stroke-width: 1.5; filter: url(#shadow); }
+      .decision { fill: #c49a6c; stroke: #b48b60; stroke-width: 1.2; }
+      .label { fill: #24211f; font-size: 14px; }
+      .branch { fill: #923d35; font-size: 15px; font-weight: bold; }
+      .line { fill: none; stroke: #4a4642; stroke-width: 1.5; marker-end: url(#arrow); }
+      .terminal { fill: #111; }
+    </style>
+  </defs>
+  <rect width="1600" height="700" fill="#fff"/>
+  <text x="800" y="38" class="title">مخطط حالات طلب الاستشارة الطبية</text>
+  <rect x="28" y="58" width="1544" height="622" fill="none" stroke="#262321" stroke-width="1.5"/>
+
+  <circle cx="78" cy="210" r="13" class="terminal"/>
+  <path class="line" d="M91 210 H120"/>
+
+  <rect x="120" y="174" width="170" height="72" rx="11" class="state"/>
+  <text x="205" y="202" class="label"><tspan x="205">المريض يبدأ</tspan><tspan x="205" dy="19">طلب استشارة</tspan></text>
+  <path class="line" d="M290 210 H320"/>
+
+  <rect x="320" y="174" width="170" height="72" rx="11" class="state"/>
+  <text x="405" y="202" class="label"><tspan x="405">إدخال بيانات الحالة</tspan><tspan x="405" dy="19">وإرفاق التقارير</tspan></text>
+  <path class="line" d="M490 210 H500"/>
+
+  <polygon points="540,174 590,210 540,246 490,210" class="decision"/>
+  <text x="540" y="206" class="label"><tspan x="540">البيانات</tspan><tspan x="540" dy="17">مكتملة؟</tspan></text>
+  <text x="605" y="201" class="branch">نعم</text>
+  <path class="line" d="M590 210 H620"/>
+
+  <rect x="620" y="174" width="160" height="72" rx="11" class="state"/>
+  <text x="700" y="202" class="label"><tspan x="700">حفظ الحالة</tspan><tspan x="700" dy="19">كمسودة</tspan></text>
+  <path class="line" d="M780 210 H805"/>
+
+  <rect x="805" y="174" width="170" height="72" rx="11" class="state"/>
+  <text x="890" y="202" class="label"><tspan x="890">اختيار طبيب</tspan><tspan x="890" dy="19">معتمد ومتاح</tspan></text>
+  <path class="line" d="M975 210 H990"/>
+
+  <polygon points="1030,174 1080,210 1030,246 980,210" class="decision"/>
+  <text x="1030" y="206" class="label"><tspan x="1030">هل يوجد</tspan><tspan x="1030" dy="17">طبيب مناسب؟</tspan></text>
+  <text x="1095" y="201" class="branch">نعم</text>
+  <path class="line" d="M1080 210 H1110"/>
+
+  <rect x="1110" y="174" width="180" height="72" rx="11" class="state"/>
+  <text x="1200" y="202" class="label"><tspan x="1200">تأكيد اختيار الطبيب</tspan><tspan x="1200" dy="19">قيد المراجعة</tspan></text>
+  <path class="line" d="M1290 210 H1310"/>
+
+  <rect x="1310" y="174" width="150" height="72" rx="11" class="state"/>
+  <text x="1385" y="202" class="label"><tspan x="1385">إكمال</tspan><tspan x="1385" dy="19">الدفع</tspan></text>
+  <path class="line" d="M1460 210 H1470"/>
+
+  <polygon points="1510,174 1560,210 1510,246 1460,210" class="decision"/>
+  <text x="1510" y="206" class="label"><tspan x="1510">نجح</tspan><tspan x="1510" dy="17">الدفع؟</tspan></text>
+
+  <text x="1510" y="277" class="branch">لا</text>
+  <path class="line" d="M1510 246 V305"/>
+  <rect x="1310" y="305" width="250" height="62" rx="11" class="state"/>
+  <text x="1435" y="330" class="label"><tspan x="1435">تعذر الدفع</tspan><tspan x="1435" dy="18">إعادة المحاولة</tspan></text>
+  <path class="line" d="M1310 336 H1280 V270 H1385 V246"/>
+
+  <text x="1570" y="201" class="branch">نعم</text>
+  <path class="line" d="M1560 210 H1570 V520 H1540"/>
+
+  <text x="540" y="277" class="branch">لا</text>
+  <path class="line" d="M540 246 V305"/>
+  <rect x="410" y="305" width="260" height="62" rx="11" class="state"/>
+  <text x="540" y="330" class="label"><tspan x="540">إظهار الأخطاء</tspan><tspan x="540" dy="18">تصحيح البيانات</tspan></text>
+  <path class="line" d="M670 336 H700 V275 H405 V246"/>
+  <text x="560" y="268" class="branch">إعادة الإدخال</text>
+
+  <text x="1030" y="277" class="branch">لا</text>
+  <path class="line" d="M1030 246 V305"/>
+  <rect x="900" y="305" width="260" height="62" rx="11" class="state"/>
+  <text x="1030" y="330" class="label"><tspan x="1030">لا يوجد طبيب مناسب</tspan><tspan x="1030" dy="18">اختر طبيبًا آخر</tspan></text>
+  <path class="line" d="M900 336 H870 V275 H890 V246"/>
+
+  <rect x="1330" y="485" width="210" height="70" rx="11" class="state"/>
+  <text x="1435" y="513" class="label"><tspan x="1435">إرسال الحالة للطبيب</tspan><tspan x="1435" dy="19">بدء المراجعة</tspan></text>
+  <path class="line" d="M1330 520 H1280"/>
+
+  <rect x="1040" y="485" width="240" height="70" rx="11" class="state"/>
+  <text x="1160" y="513" class="label"><tspan x="1160">الطبيب يراجع الحالة</tspan><tspan x="1160" dy="19">ويرسل الرد</tspan></text>
+  <path class="line" d="M1040 520 H990"/>
+
+  <rect x="750" y="485" width="240" height="70" rx="11" class="state"/>
+  <text x="870" y="513" class="label"><tspan x="870">استلام الرد</tspan><tspan x="870" dy="19">الحالة مكتملة</tspan></text>
+  <path class="line" d="M750 520 H700"/>
+
+  <polygon points="650,485 700,520 650,555 600,520" class="decision"/>
+  <text x="650" y="516" class="label"><tspan x="650">هل يريد المريض</tspan><tspan x="650" dy="17">التقييم؟</tspan></text>
+  <text x="580" y="512" class="branch">نعم</text>
+  <path class="line" d="M600 520 H560"/>
+
+  <rect x="350" y="485" width="210" height="70" rx="11" class="state"/>
+  <text x="455" y="513" class="label"><tspan x="455">إرسال تقييم</tspan><tspan x="455" dy="19">الطبيب</tspan></text>
+  <path class="line" d="M350 520 H260"/>
+  <circle cx="242" cy="520" r="15" class="terminal"/>
+
+  <text x="650" y="590" class="branch">لا</text>
+  <path class="line" d="M650 555 V620 H242 V535"/>
+</svg>

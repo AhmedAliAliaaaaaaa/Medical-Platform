@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="760" viewBox="0 0 1900 850" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L9,3 L0,6 Z" fill="#444"/>
+    </marker>
+    <style>
+      text { font-family: Arial, sans-serif; text-anchor: middle; }
+      .title { font-size: 30px; font-weight: bold; fill: #24211f; }
+      .activity { fill: #fff; stroke: #c49a6c; stroke-width: 1.8; }
+      .decision { fill: #c49a6c; stroke: #b48b60; stroke-width: 1.5; }
+      .label { fill: #24211f; font-size: 16px; }
+      .edge-label { fill: #24211f; font-size: 15px; }
+      .line { fill: none; stroke: #444; stroke-width: 1.6; marker-end: url(#arrow); }
+      .terminal { fill: #c49a6c; }
+      .final-ring { fill: #fff; stroke: #c49a6c; stroke-width: 2.5; }
+    </style>
+  </defs>
+  <rect width="1900" height="850" fill="#fff"/>
+  <text x="950" y="46" class="title">مخطط النشاط — إنشاء حالة طبية</text>
+  <rect x="25" y="70" width="1850" height="750" fill="none" stroke="#777" stroke-width="1.5"/>
+
+  <circle cx="70" cy="220" r="15" class="terminal"/>
+  <path class="line" d="M85 220 H110"/>
+  <rect x="110" y="180" width="220" height="80" rx="8" class="activity"/>
+  <text x="220" y="210" class="label"><tspan x="220">المريض: إدخال بيانات</tspan><tspan x="220" dy="22">الحالة وإرفاق الملفات</tspan></text>
+
+  <path class="line" d="M330 220 H370"/>
+  <polygon points="430,175 490,220 430,265 370,220" class="decision"/>
+  <text x="430" y="215" class="label"><tspan x="430">هل البيانات</tspan><tspan x="430" dy="19">صحيحة؟</tspan></text>
+  <text x="505" y="207" class="edge-label">نعم</text>
+  <path class="line" d="M490 220 H530"/>
+  <rect x="530" y="180" width="190" height="80" rx="8" class="activity"/>
+  <text x="625" y="210" class="label"><tspan x="625">النظام: حفظ الحالة</tspan><tspan x="625" dy="22">كـمسودة</tspan></text>
+
+  <path class="line" d="M720 220 H755"/>
+  <rect x="755" y="180" width="190" height="80" rx="8" class="activity"/>
+  <text x="850" y="210" class="label"><tspan x="850">المريض: اختيار</tspan><tspan x="850" dy="22">طبيب متاح</tspan></text>
+  <path class="line" d="M945 220 H970"/>
+  <polygon points="1030,175 1090,220 1030,265 970,220" class="decision"/>
+  <text x="1030" y="215" class="label"><tspan x="1030">هل يوجد</tspan><tspan x="1030" dy="19">طبيب مناسب؟</tspan></text>
+
+  <text x="1110" y="207" class="edge-label">نعم</text>
+  <path class="line" d="M1090 220 H1120"/>
+  <rect x="1120" y="180" width="210" height="80" rx="8" class="activity"/>
+  <text x="1225" y="210" class="label"><tspan x="1225">تأكيد اختيار الطبيب</tspan><tspan x="1225" dy="22">الحالة: قيد المراجعة</tspan></text>
+  <path class="line" d="M1330 220 H1360"/>
+  <rect x="1360" y="180" width="190" height="80" rx="8" class="activity"/>
+  <text x="1455" y="210" class="label"><tspan x="1455">المريض:</tspan><tspan x="1455" dy="22">إكمال الدفع</tspan></text>
+  <path class="line" d="M1550 220 H1580"/>
+  <polygon points="1640,175 1700,220 1640,265 1580,220" class="decision"/>
+  <text x="1640" y="215" class="label"><tspan x="1640">هل نجح</tspan><tspan x="1640" dy="19">الدفع؟</tspan></text>
+
+  <text x="1720" y="207" class="edge-label">نعم</text>
+  <path class="line" d="M1700 220 H1760 V570"/>
+  <rect x="1630" y="570" width="260" height="76" rx="8" class="activity"/>
+  <text x="1760" y="600" class="label"><tspan x="1760">النظام: إرسال</tspan><tspan x="1760" dy="22">الحالة للطبيب</tspan></text>
+  <path class="line" d="M1630 608 H1550"/>
+  <rect x="1310" y="570" width="240" height="76" rx="8" class="activity"/>
+  <text x="1430" y="600" class="label"><tspan x="1430">الطبيب: مراجعة الحالة</tspan><tspan x="1430" dy="22">وإرسال الرد</tspan></text>
+  <path class="line" d="M1310 608 H1230"/>
+  <rect x="990" y="570" width="240" height="76" rx="8" class="activity"/>
+  <text x="1110" y="600" class="label"><tspan x="1110">النظام: تحديث الحالة</tspan><tspan x="1110" dy="22">إلى مكتملة</tspan></text>
+  <path class="line" d="M990 608 H910"/>
+  <polygon points="850,563 910,608 850,653 790,608" class="decision"/>
+  <text x="850" y="603" class="label"><tspan x="850">هل يريد المريض</tspan><tspan x="850" dy="19">التقييم؟</tspan></text>
+  <text x="760" y="600" class="edge-label">نعم</text>
+  <path class="line" d="M790 608 H720"/>
+  <rect x="490" y="570" width="230" height="76" rx="8" class="activity"/>
+  <text x="605" y="600" class="label"><tspan x="605">المريض: إرسال</tspan><tspan x="605" dy="22">تقييم الطبيب</tspan></text>
+  <path class="line" d="M490 608 H390"/>
+  <circle cx="370" cy="608" r="18" class="final-ring"/>
+  <circle cx="370" cy="608" r="12" class="terminal"/>
+  <text x="850" y="690" class="edge-label">لا</text>
+  <path class="line" d="M850 653 V735 H370 V626"/>
+
+  <text x="430" y="300" class="edge-label">لا</text>
+  <path class="line" d="M430 265 V350"/>
+  <rect x="300" y="350" width="260" height="70" rx="8" class="activity"/>
+  <text x="430" y="380" class="label"><tspan x="430">عرض الأخطاء</tspan><tspan x="430" dy="20">وتصحيح البيانات</tspan></text>
+  <path class="line" d="M300 385 H220 V260"/>
+
+  <text x="1030" y="300" class="edge-label">لا</text>
+  <path class="line" d="M1030 265 V350"/>
+  <rect x="900" y="350" width="260" height="70" rx="8" class="activity"/>
+  <text x="1030" y="380" class="label"><tspan x="1030">لا يوجد طبيب متاح</tspan><tspan x="1030" dy="20">اختيار طبيب آخر</tspan></text>
+  <path class="line" d="M900 385 H850 V260"/>
+
+  <text x="1640" y="300" class="edge-label">لا</text>
+  <path class="line" d="M1640 265 V350"/>
+  <rect x="1510" y="350" width="260" height="70" rx="8" class="activity"/>
+  <text x="1640" y="380" class="label"><tspan x="1640">تعذر إكمال الدفع</tspan><tspan x="1640" dy="20">إعادة المحاولة</tspan></text>
+  <path class="line" d="M1510 385 H1455 V260"/>
+</svg>
