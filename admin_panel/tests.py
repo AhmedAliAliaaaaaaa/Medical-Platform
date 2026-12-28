@@ -62,4 +62,5 @@ class ResetAdminPasswordViewTests(TestCase):
         response = self.client.get(reverse('admin_panel:dashboard'))
 
         self.assertContains(response, 'تسجيل الخروج')
+        self.assertContains(response, self.admin.username)
         self.assertContains(response, reverse('core:home'))
