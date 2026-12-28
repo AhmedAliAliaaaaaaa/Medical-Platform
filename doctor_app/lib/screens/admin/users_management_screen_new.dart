@@ -20,7 +20,9 @@ class _UsersManagementScreenState extends State<UsersManagementScreen>
   List<dynamic> _doctors = [];
   List<dynamic> _admins = [];
   bool _isLoading = true;
-  String? _errorMessage;
+  String? _patientsError;
+  String? _doctorsError;
+  String? _adminsError;
 
   // Controllers
   late final AnimationController _animationController;
@@ -90,107 +92,43 @@ class _UsersManagementScreenState extends State<UsersManagementScreen>
   Future<void> _loadUsers() async {
     setState(() {
       _isLoading = true;
-      _errorMessage = null;
+      _patientsError = null;
+      _doctorsError = null;
+      _adminsError = null;
     });
 
+    List<dynamic>? patients;
+    List<dynamic>? doctors;
+    List<dynamic>? admins;
+
     try {
-      print('👥 تحميل المستخدمين...');
-
-      // تحميل المرضى
-      final patients = await AdminApiService.getAllPatients();
-      print('✅ تم تحميل ${patients.length} مريض');
-
-      // تحميل الأطباء
-      final doctors = await AdminApiService.getAllDoctors();
-      print('✅ تم تحميل ${doctors.length} طبيب');
-
-      // تحميل المشرفين
-      final admins = await AdminApiService.getAdminUsers();
-      print('✅ تم تحميل ${admins.length} مشرف');
-
-      setState(() {
-        _patients = patients;
-        _doctors = doctors;
-        _admins = admins;
-        _isLoading = false;
-      });
+      patients = await AdminApiService.getAllPatients();
     } catch (e) {
-      print('❌ خطأ في تحميل المستخدمين: $e');
-      // استخدام بيانات تجريبية
-      setState(() {
-        _patients = [
-          {
-            'id': 1,
-            'user': {
-              'first_name': 'أحمد',
-              'last_name': 'محمد',
-              'email': 'ahmed@example.com',
-              'phone': '+966501234567',
-            },
-            'status': 'active',
-            'created_at': '2024-01-15T10:30:00Z',
-            'cases_count': 5,
-          },
-          {
-            'id': 2,
-            'user': {
-              'first_name': 'فاطمة',
-              'last_name': 'علي',
-              'email': 'fatima@example.com',
-              'phone': '+966507654321',
-            },
-            'status': 'active',
-            'created_at': '2024-01-18T14:20:00Z',
-            'cases_count': 3,
-          },
-          {
-            'id': 3,
-            'user': {
-              'first_name': 'خالد',
-              'last_name': 'السعد',
-              'email': 'khalid@example.com',
-              'phone': '+966509876543',
-            },
-            'status': 'blocked',
-            'created_at': '2024-01-10T09:15:00Z',
-            'cases_count': 1,
-          },
-        ];
-        _doctors = [
-          {
-            'id': 1,
-            'user': {
-              'first_name': 'د. سارة',
-              'last_name': 'أحمد',
-              'email': 'dr.sara@example.com',
-              'phone': '+966501111111',
-            },
-            'specialization': 'cardiology',
-            'status': 'approved',
-            'created_at': '2024-01-01T08:00:00Z',
-            'cases_count': 25,
-            'rating': 4.8,
-          },
-          {
-            'id': 2,
-            'user': {
-              'first_name': 'د. محمد',
-              'last_name': 'حسن',
-              'email': 'dr.mohamed@example.com',
-              'phone': '+966502222222',
-            },
-            'specialization': 'general',
-            'status': 'approved',
-            'created_at': '2024-01-05T12:30:00Z',
-            'cases_count': 18,
-            'rating': 4.6,
-          },
-        ];
-        _admins = [];
-        _isLoading = false;
-        _errorMessage = null;
-      });
+      _patientsError = e.toString().replaceFirst('Exception: ', '');
+      debugPrint('Failed to load patients: $e');
     }
+
+    try {
+      doctors = await AdminApiService.getAllDoctors();
+    } catch (e) {
+      _doctorsError = e.toString().replaceFirst('Exception: ', '');
+      debugPrint('Failed to load doctors: $e');
+    }
+
+    try {
+      admins = await AdminApiService.getAdminUsers();
+    } catch (e) {
+      _adminsError = e.toString().replaceFirst('Exception: ', '');
+      debugPrint('Failed to load admins: $e');
+    }
+
+    if (!mounted) return;
+    setState(() {
+      if (patients != null) _patients = patients;
+      if (doctors != null) _doctors = doctors;
+      if (admins != null) _admins = admins;
+      _isLoading = false;
+    });
   }
 
   @override
@@ -211,11 +149,7 @@ class _UsersManagementScreenState extends State<UsersManagementScreen>
             ),
           ],
         ),
-        body: _isLoading
-            ? _buildLoading()
-            : _errorMessage != null
-                ? _buildError()
-                : _buildContent(),
+        body: _isLoading ? _buildLoading() : _buildContent(),
       ),
     );
   }
@@ -347,7 +281,7 @@ class _UsersManagementScreenState extends State<UsersManagementScreen>
   }
 
   // Error widget
-  Widget _buildError() {
+  Widget _buildLoadError(String category, String error) {
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -355,12 +289,12 @@ class _UsersManagementScreenState extends State<UsersManagementScreen>
           Icon(Icons.error_outline, size: 64, color: Colors.red.shade400),
           const SizedBox(height: 16),
           Text(
-            'خطأ في تحميل البيانات',
+            'تعذر تحميل $category',
             style: TextStyle(fontSize: 18, color: Colors.red.shade600),
           ),
           const SizedBox(height: 8),
           Text(
-            _errorMessage ?? '',
+            error,
             textAlign: TextAlign.center,
             style: const TextStyle(color: Colors.grey),
           ),
@@ -389,6 +323,10 @@ class _UsersManagementScreenState extends State<UsersManagementScreen>
             email.toLowerCase().contains(query) ||
             phone.toLowerCase().contains(query);
       }).toList();
+    }
+
+    if (_patientsError != null) {
+      return _buildLoadError('المرضى', _patientsError!);
     }
 
     if (filteredPatients.isEmpty) {
@@ -605,13 +543,16 @@ class _UsersManagementScreenState extends State<UsersManagementScreen>
           email.toLowerCase().contains(query);
     }).toList();
 
+    if (_adminsError != null) {
+      return _buildLoadError('المشرفين', _adminsError!);
+    }
+
     if (filteredAdmins.isEmpty) {
       return Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.admin_panel_settings,
-                size: 80, color: Colors.grey[400]),
+            Icon(Icons.admin_panel_settings, size: 80, color: Colors.grey[400]),
             const SizedBox(height: 16),
             Text(
               query.isNotEmpty ? 'لا توجد نتائج للبحث' : 'لا يوجد مشرفون',
@@ -661,8 +602,8 @@ class _UsersManagementScreenState extends State<UsersManagementScreen>
             children: [
               CircleAvatar(
                 backgroundColor: _darkBlue,
-                child: const Icon(Icons.admin_panel_settings,
-                    color: Colors.white),
+                child:
+                    const Icon(Icons.admin_panel_settings, color: Colors.white),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -697,7 +638,8 @@ class _UsersManagementScreenState extends State<UsersManagementScreen>
                 child: Text(
                   isActive ? 'نشط' : 'معطل',
                   style: TextStyle(
-                    color: isActive ? Colors.green.shade700 : Colors.red.shade700,
+                    color:
+                        isActive ? Colors.green.shade700 : Colors.red.shade700,
                     fontSize: 12,
                     fontWeight: FontWeight.bold,
                   ),
@@ -709,9 +651,8 @@ class _UsersManagementScreenState extends State<UsersManagementScreen>
           SizedBox(
             width: double.infinity,
             child: OutlinedButton.icon(
-              onPressed: id == null
-                  ? null
-                  : () => _changeAdminPassword(id, username),
+              onPressed:
+                  id == null ? null : () => _changeAdminPassword(id, username),
               icon: const Icon(Icons.lock_reset),
               label: const Text('تغيير كلمة المرور'),
               style: OutlinedButton.styleFrom(
@@ -788,8 +729,8 @@ class _UsersManagementScreenState extends State<UsersManagementScreen>
                           tooltip: obscureConfirmation
                               ? 'إظهار كلمة المرور'
                               : 'إخفاء كلمة المرور',
-                          onPressed: () => setDialogState(() =>
-                              obscureConfirmation = !obscureConfirmation),
+                          onPressed: () => setDialogState(
+                              () => obscureConfirmation = !obscureConfirmation),
                           icon: Icon(obscureConfirmation
                               ? Icons.visibility
                               : Icons.visibility_off),
@@ -842,8 +783,9 @@ class _UsersManagementScreenState extends State<UsersManagementScreen>
                           if (dialogContext.mounted) {
                             setDialogState(() {
                               isSaving = false;
-                              errorMessage =
-                                  error.toString().replaceFirst('Exception: ', '');
+                              errorMessage = error
+                                  .toString()
+                                  .replaceFirst('Exception: ', '');
                             });
                           }
                         }
@@ -887,6 +829,10 @@ class _UsersManagementScreenState extends State<UsersManagementScreen>
             email.toLowerCase().contains(query) ||
             specialization.toLowerCase().contains(query);
       }).toList();
+    }
+
+    if (_doctorsError != null) {
+      return _buildLoadError('الأطباء', _doctorsError!);
     }
 
     if (filteredDoctors.isEmpty) {
