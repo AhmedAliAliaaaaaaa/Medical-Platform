@@ -70,6 +70,7 @@ class _UsersManagementScreenState extends State<UsersManagementScreen>
         Tween<Offset>(begin: const Offset(0, 0.06), end: Offset.zero).animate(
             CurvedAnimation(
                 parent: _animationController, curve: Curves.easeOutCubic));
+    _animationController.forward();
     _scrollController = ScrollController();
     _tabController = TabController(length: 3, vsync: this);
     _loadUsers();
