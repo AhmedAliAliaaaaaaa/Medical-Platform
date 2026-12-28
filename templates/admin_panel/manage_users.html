@@ -331,6 +331,15 @@
                                                         {% trans "تعديل المعلومات" %}
                                                     </a>
                                                 </li>
+                                                {% if user.user_type == 'admin' %}
+                                                    <li>
+                                                        <a class="dropdown-item"
+                                                           href="{% url 'admin_panel:reset_admin_password' user.pk %}">
+                                                            <i class="fas fa-key text-warning me-2"></i>
+                                                            {% trans "تغيير كلمة المرور" %}
+                                                        </a>
+                                                    </li>
+                                                {% endif %}
                                                 <li><hr class="dropdown-divider"></li>
                                                 {% if user.is_active %}
                                                     <li>

@@ -1,6 +1,8 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.views.generic import TemplateView, CreateView, UpdateView, DeleteView, UpdateView, DeleteView
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.forms import SetPasswordForm
+from django.contrib.auth import update_session_auth_hash
 from django.contrib import messages
 from django.urls import reverse_lazy
 from django.db.models import Count, Q, Sum
@@ -376,6 +378,47 @@ class UpdateUserView(AdminRequiredMixin, UpdateView):
     def form_valid(self, form):
         messages.success(self.request, f'تم تحديث بيانات المستخدم {form.instance.get_full_name()} بنجاح!')
         return super().form_valid(form)
+
+class ResetAdminPasswordView(AdminRequiredMixin, TemplateView):
+    template_name = 'admin_panel/reset_admin_password.html'
+
+    def get_target_user(self):
+        return get_object_or_404(
+            CustomUser,
+            pk=self.kwargs['pk'],
+            user_type='admin',
+        )
+
+    def get_password_form(self, user, data=None):
+        form = SetPasswordForm(user, data)
+        form.fields['new_password1'].widget.attrs.update({
+            'class': 'form-control',
+            'autocomplete': 'new-password',
+        })
+        form.fields['new_password2'].widget.attrs.update({
+            'class': 'form-control',
+            'autocomplete': 'new-password',
+        })
+        return form
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context.setdefault('target_user', self.get_target_user())
+        context.setdefault('form', self.get_password_form(context['target_user']))
+        return context
+
+    def post(self, request, *args, **kwargs):
+        user = self.get_target_user()
+        form = self.get_password_form(user, request.POST)
+        if form.is_valid():
+            form.save()
+            if user.pk == request.user.pk:
+                update_session_auth_hash(request, user)
+            messages.success(request, _('تم تغيير كلمة مرور المشرف بنجاح'))
+            return redirect('admin_panel:manage_users')
+        return self.render_to_response(
+            self.get_context_data(target_user=user, form=form)
+        )
 
 class ToggleUserStatusView(AdminRequiredMixin, TemplateView):
     def post(self, request, *args, **kwargs):
