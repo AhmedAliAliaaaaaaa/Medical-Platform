@@ -57,3 +57,9 @@ class ResetAdminPasswordViewTests(TestCase):
         response = self.client.get(url)
 
         self.assertEqual(response.status_code, 404)
+
+    def test_admin_dashboard_includes_shared_site_navigation(self):
+        response = self.client.get(reverse('admin_panel:dashboard'))
+
+        self.assertContains(response, 'تسجيل الخروج')
+        self.assertContains(response, reverse('core:home'))

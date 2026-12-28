@@ -62,67 +62,7 @@
     {% block extra_css %}{% endblock %}
 </head>
 <body>
-    <!-- Navigation -->
-    <header class="medical-header" style="background-color: rgb(199, 234, 255);">
-        <div class="header-container">
-            <a href="{% url 'core:home' %}" class="header-brand">
-                <div class="brand-icon">
-                    <i class="fas fa-heartbeat"></i>
-                </div>
-                <span>{% trans "المنصة الطبية" %}</span>
-            </a>
-            
-            <nav class="header-nav">
-                <ul class="nav-links">
-                    <li><a href="{% url 'core:home' %}" class="nav-link">{% trans "الرئيسية" %}</a></li>
-                    <li><a href="{% url 'core:about' %}" class="nav-link">{% trans "من نحن" %}</a></li>
-                    <li><a href="{% url 'core:contact' %}" class="nav-link">{% trans "اتصل بنا" %}</a></li>
-                    <li><a href="{% url 'core:faq' %}" class="nav-link">{% trans "الأسئلة الشائعة" %}</a></li>
-                </ul>
-                
-                <div class="header-actions">
-                    {% if user.is_authenticated %}
-                        {% if user.user_type == 'patient' %}
-                            <a href="{% url 'patients:dashboard' %}" class="btn btn-primary btn-sm">
-                                <i class="fas fa-user"></i>
-                                {% trans "لوحة المريض" %}
-                            </a>
-                        {% elif user.user_type == 'doctor' %}
-                            <a href="{% url 'doctors:dashboard' %}" class="btn btn-primary btn-sm">
-                                <i class="fas fa-user-md"></i>
-                                {% trans "لوحة الطبيب" %}
-                            </a>
-                        {% elif user.user_type == 'admin' %}
-                            <a href="{% url 'admin_panel:dashboard' %}" class="btn btn-primary btn-sm">
-                                <i class="fas fa-cog"></i>
-                                {% trans "لوحة الإدارة" %}
-                            </a>
-                        {% endif %}
-                        <form method="post" action="{% url 'accounts:logout' %}" class="d-inline">
-                            {% csrf_token %}
-                            <button type="submit" class="btn btn-outline btn-sm">
-                                <i class="fas fa-sign-out-alt"></i>
-                                {% trans "تسجيل الخروج" %}
-                            </button>
-                        </form>
-                    {% else %}
-                        <a href="{% url 'accounts:login' %}" class="btn btn-ghost btn-sm">
-                            <i class="fas fa-sign-in-alt"></i>
-                            {% trans "تسجيل الدخول" %}
-                        </a>
-                        <a href="{% url 'accounts:register' %}" class="btn btn-primary btn-sm">
-                            <i class="fas fa-user-plus"></i>
-                            {% trans "إنشاء حساب" %}
-                        </a>
-                    {% endif %}
-                </div>
-                
-                <button class="mobile-menu-toggle">
-                    <i class="fas fa-bars"></i>
-                </button>
-            </nav>
-        </div>
-    </header>
+    {% include "includes/navbar.html" %}
 
     <!-- Messages -->
     {% if messages %}

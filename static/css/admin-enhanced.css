@@ -35,16 +35,18 @@
 .admin-grid {
   display: flex;
   min-height: 100vh;
+  padding-top: 80px;
 }
 
 /* Sidebar */
 .admin-sidebar {
   width: 260px;
-  min-height: 100vh;
+  height: calc(100vh - 80px);
+  min-height: calc(100vh - 80px);
   background: #eef3f8;
   position: fixed;
   right: 0;
-  top: 0;
+  top: 80px;
   z-index: 1000;
   transition: all 0.3s ease;
   overflow-y: auto;
@@ -301,7 +303,7 @@
 .admin-overlay {
   display: none;
   position: fixed;
-  top: 0;
+  top: 80px;
   left: 0;
   right: 0;
   bottom: 0;
