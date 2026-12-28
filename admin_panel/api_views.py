@@ -4,6 +4,7 @@ from rest_framework.response import Response
 from rest_framework import status
 from django.shortcuts import get_object_or_404
 from django.contrib.auth import get_user_model
+from django.contrib.auth.forms import SetPasswordForm
 from django.db.models import Count, Avg, Sum
 from django.utils import timezone
 from .models import AdminMessage
@@ -516,6 +517,54 @@ def list_patients(request):
             }
         })
     return Response({'patients': data})
+
+
+@api_view(['GET'])
+@permission_classes([IsAuthenticated])
+def list_admin_users(request):
+    if not _is_admin(request.user):
+        return Response({'detail': 'غير مصرح'}, status=status.HTTP_403_FORBIDDEN)
+
+    admins = User.objects.filter(user_type='admin').order_by('username')
+    return Response({
+        'admins': [
+            {
+                'id': admin.id,
+                'username': admin.username,
+                'first_name': admin.first_name,
+                'last_name': admin.last_name,
+                'email': admin.email,
+                'is_active': admin.is_active,
+            }
+            for admin in admins
+        ]
+    })
+
+
+@api_view(['POST'])
+@permission_classes([IsAuthenticated])
+def reset_admin_user_password(request, user_id: int):
+    if not _is_admin(request.user):
+        return Response({'detail': 'غير مصرح'}, status=status.HTTP_403_FORBIDDEN)
+
+    admin = get_object_or_404(User, id=user_id, user_type='admin')
+    form = SetPasswordForm(admin, data={
+        'new_password1': request.data.get('new_password1'),
+        'new_password2': request.data.get('new_password2'),
+    })
+    if not form.is_valid():
+        errors = ' '.join(
+            str(error)
+            for field_errors in form.errors.values()
+            for error in field_errors
+        )
+        return Response({'detail': errors}, status=status.HTTP_400_BAD_REQUEST)
+
+    form.save()
+    return Response({
+        'success': True,
+        'message': 'تم تغيير كلمة مرور المشرف بنجاح',
+    })
 
 
 @api_view(['GET'])

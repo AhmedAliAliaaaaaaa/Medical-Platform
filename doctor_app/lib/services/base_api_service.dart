@@ -527,7 +527,13 @@ class BaseApiService {
       await initializeToken();
       await _loadApiUrls();
       print('🌐 BaseApiService: Making POST request to: ${apiUrlSync}$endpoint');
-      print('📤 BaseApiService: Data: $data');
+      final logData = Map<String, dynamic>.from(data);
+      for (final key in logData.keys.toList()) {
+        if (key.toLowerCase().contains('password')) {
+          logData[key] = '[REDACTED]';
+        }
+      }
+      print('📤 BaseApiService: Data: $logData');
 
       // تحقق من الاتصال بالإنترنت قبل إجراء الطلب
       if (!await _isConnected()) {

@@ -18,6 +18,7 @@ class _UsersManagementScreenState extends State<UsersManagementScreen>
   late TabController _tabController;
   List<dynamic> _patients = [];
   List<dynamic> _doctors = [];
+  List<dynamic> _admins = [];
   bool _isLoading = true;
   String? _errorMessage;
 
@@ -68,7 +69,7 @@ class _UsersManagementScreenState extends State<UsersManagementScreen>
             CurvedAnimation(
                 parent: _animationController, curve: Curves.easeOutCubic));
     _scrollController = ScrollController();
-    _tabController = TabController(length: 2, vsync: this);
+    _tabController = TabController(length: 3, vsync: this);
     _loadUsers();
     // Auto refresh disabled due to stability issues
     // _autoRefreshTimer = Timer.periodic(const Duration(seconds: 20), (_) {
@@ -103,9 +104,14 @@ class _UsersManagementScreenState extends State<UsersManagementScreen>
       final doctors = await AdminApiService.getAllDoctors();
       print('✅ تم تحميل ${doctors.length} طبيب');
 
+      // تحميل المشرفين
+      final admins = await AdminApiService.getAdminUsers();
+      print('✅ تم تحميل ${admins.length} مشرف');
+
       setState(() {
         _patients = patients;
         _doctors = doctors;
+        _admins = admins;
         _isLoading = false;
       });
     } catch (e) {
@@ -180,6 +186,7 @@ class _UsersManagementScreenState extends State<UsersManagementScreen>
             'rating': 4.6,
           },
         ];
+        _admins = [];
         _isLoading = false;
         _errorMessage = null;
       });
@@ -251,6 +258,10 @@ class _UsersManagementScreenState extends State<UsersManagementScreen>
                       icon: Icon(Icons.medical_services),
                       text: 'الأطباء',
                     ),
+                    Tab(
+                      icon: Icon(Icons.admin_panel_settings),
+                      text: 'المشرفون',
+                    ),
                   ],
                 ),
               ),
@@ -264,6 +275,8 @@ class _UsersManagementScreenState extends State<UsersManagementScreen>
                     _buildPatientsList(),
                     // Doctors tab
                     _buildDoctorsList(),
+                    // Admins tab
+                    _buildAdminsList(),
                   ],
                 ),
               ),
@@ -577,6 +590,286 @@ class _UsersManagementScreenState extends State<UsersManagementScreen>
         ],
       ),
     );
+  }
+
+  Widget _buildAdminsList() {
+    final query = _searchQuery.toLowerCase();
+    final filteredAdmins = _admins.where((item) {
+      final admin = item as Map<String, dynamic>;
+      final username = (admin['username'] ?? '').toString();
+      final name =
+          '${admin['first_name'] ?? ''} ${admin['last_name'] ?? ''}'.trim();
+      final email = (admin['email'] ?? '').toString();
+      return username.toLowerCase().contains(query) ||
+          name.toLowerCase().contains(query) ||
+          email.toLowerCase().contains(query);
+    }).toList();
+
+    if (filteredAdmins.isEmpty) {
+      return Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(Icons.admin_panel_settings,
+                size: 80, color: Colors.grey[400]),
+            const SizedBox(height: 16),
+            Text(
+              query.isNotEmpty ? 'لا توجد نتائج للبحث' : 'لا يوجد مشرفون',
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.w600,
+                color: Colors.grey[600],
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
+    return RefreshIndicator(
+      onRefresh: _loadUsers,
+      child: ListView.separated(
+        padding: const EdgeInsets.all(16),
+        itemCount: filteredAdmins.length,
+        separatorBuilder: (context, index) => const SizedBox(height: 12),
+        itemBuilder: (context, index) => _buildAdminCard(
+          filteredAdmins[index] as Map<String, dynamic>,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildAdminCard(Map<String, dynamic> admin) {
+    final id = int.tryParse('${admin['id']}');
+    final username = (admin['username'] ?? '').toString();
+    final fullName =
+        '${admin['first_name'] ?? ''} ${admin['last_name'] ?? ''}'.trim();
+    final email = (admin['email'] ?? '').toString();
+    final isActive = admin['is_active'] == true;
+
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: _card,
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: _shadowSoft,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              CircleAvatar(
+                backgroundColor: _darkBlue,
+                child: const Icon(Icons.admin_panel_settings,
+                    color: Colors.white),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      fullName.isEmpty ? username : fullName,
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                        color: _textPrimary,
+                      ),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    Text('@$username', style: _subtitle),
+                    if (email.isNotEmpty)
+                      Text(
+                        email,
+                        style: _subtitle,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                  ],
+                ),
+              ),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                decoration: BoxDecoration(
+                  color: isActive ? Colors.green.shade100 : Colors.red.shade100,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Text(
+                  isActive ? 'نشط' : 'معطل',
+                  style: TextStyle(
+                    color: isActive ? Colors.green.shade700 : Colors.red.shade700,
+                    fontSize: 12,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton.icon(
+              onPressed: id == null
+                  ? null
+                  : () => _changeAdminPassword(id, username),
+              icon: const Icon(Icons.lock_reset),
+              label: const Text('تغيير كلمة المرور'),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: _darkBlue,
+                side: const BorderSide(color: _darkBlue),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _changeAdminPassword(int adminId, String username) async {
+    final passwordController = TextEditingController();
+    final confirmController = TextEditingController();
+    final formKey = GlobalKey<FormState>();
+    var obscurePassword = true;
+    var obscureConfirmation = true;
+    var isSaving = false;
+    String? errorMessage;
+
+    bool? saved;
+    try {
+      saved = await showDialog<bool>(
+        context: context,
+        builder: (dialogContext) => StatefulBuilder(
+          builder: (dialogContext, setDialogState) => AlertDialog(
+            title: const Text('تغيير كلمة مرور المشرف'),
+            content: Form(
+              key: formKey,
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('الحساب: @$username'),
+                    const SizedBox(height: 16),
+                    TextFormField(
+                      controller: passwordController,
+                      obscureText: obscurePassword,
+                      decoration: InputDecoration(
+                        labelText: 'كلمة المرور الجديدة',
+                        border: const OutlineInputBorder(),
+                        suffixIcon: IconButton(
+                          tooltip: obscurePassword
+                              ? 'إظهار كلمة المرور'
+                              : 'إخفاء كلمة المرور',
+                          onPressed: () => setDialogState(
+                              () => obscurePassword = !obscurePassword),
+                          icon: Icon(obscurePassword
+                              ? Icons.visibility
+                              : Icons.visibility_off),
+                        ),
+                      ),
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return 'أدخل كلمة المرور الجديدة';
+                        }
+                        if (value.length < 8) {
+                          return 'يجب أن تتكون كلمة المرور من 8 أحرف على الأقل';
+                        }
+                        return null;
+                      },
+                    ),
+                    const SizedBox(height: 12),
+                    TextFormField(
+                      controller: confirmController,
+                      obscureText: obscureConfirmation,
+                      decoration: InputDecoration(
+                        labelText: 'تأكيد كلمة المرور',
+                        border: const OutlineInputBorder(),
+                        suffixIcon: IconButton(
+                          tooltip: obscureConfirmation
+                              ? 'إظهار كلمة المرور'
+                              : 'إخفاء كلمة المرور',
+                          onPressed: () => setDialogState(() =>
+                              obscureConfirmation = !obscureConfirmation),
+                          icon: Icon(obscureConfirmation
+                              ? Icons.visibility
+                              : Icons.visibility_off),
+                        ),
+                      ),
+                      validator: (value) {
+                        if (value != passwordController.text) {
+                          return 'كلمتا المرور غير متطابقتين';
+                        }
+                        return null;
+                      },
+                    ),
+                    if (errorMessage != null) ...[
+                      const SizedBox(height: 12),
+                      Text(
+                        errorMessage!,
+                        style: TextStyle(color: Colors.red.shade700),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: isSaving
+                    ? null
+                    : () => Navigator.of(dialogContext).pop(false),
+                child: const Text('إلغاء'),
+              ),
+              ElevatedButton(
+                onPressed: isSaving
+                    ? null
+                    : () async {
+                        if (!formKey.currentState!.validate()) return;
+                        setDialogState(() {
+                          isSaving = true;
+                          errorMessage = null;
+                        });
+                        try {
+                          await AdminApiService.resetAdminPassword(
+                            userId: adminId,
+                            newPassword: passwordController.text,
+                            confirmPassword: confirmController.text,
+                          );
+                          if (dialogContext.mounted) {
+                            Navigator.of(dialogContext).pop(true);
+                          }
+                        } catch (error) {
+                          if (dialogContext.mounted) {
+                            setDialogState(() {
+                              isSaving = false;
+                              errorMessage =
+                                  error.toString().replaceFirst('Exception: ', '');
+                            });
+                          }
+                        }
+                      },
+                child: isSaving
+                    ? const SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Text('حفظ'),
+              ),
+            ],
+          ),
+        ),
+      );
+    } finally {
+      passwordController.dispose();
+      confirmController.dispose();
+    }
+
+    if (saved == true && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('تم تغيير كلمة المرور بنجاح')),
+      );
+    }
   }
 
   // قائمة الأطباء

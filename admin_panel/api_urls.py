@@ -21,6 +21,8 @@ urlpatterns = [
     path('patients/', api_views.list_patients, name='admin_list_patients'),
     path('patients/<int:patient_id>/', api_views.update_patient, name='admin_update_patient'),
     path('patients/<int:patient_id>/delete/', api_views.delete_patient, name='admin_delete_patient'),
+    path('admin-users/', api_views.list_admin_users, name='admin_list_admin_users'),
+    path('admin-users/<int:user_id>/reset-password/', api_views.reset_admin_user_password, name='admin_reset_admin_password'),
     path('users/<int:user_id>/status/', api_views.update_user_status, name='admin_update_user_status'),
 
     # Cases and responses

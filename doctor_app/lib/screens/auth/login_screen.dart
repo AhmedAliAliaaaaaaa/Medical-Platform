@@ -394,6 +394,9 @@ class _LoginScreenState extends State<LoginScreen>
                                       FloatingLabelBehavior.never,
                                   prefixIcon: const Icon(Icons.lock),
                                   suffixIcon: IconButton(
+                                    tooltip: _obscurePassword
+                                        ? 'إظهار كلمة المرور'
+                                        : 'إخفاء كلمة المرور',
                                     icon: Icon(
                                       _obscurePassword
                                           ? Icons.visibility

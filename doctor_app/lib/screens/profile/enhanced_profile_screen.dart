@@ -249,6 +249,17 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen>
 
                 const SizedBox(height: 4),
 
+                if (user?.username.isNotEmpty == true)
+                  Text(
+                    '@${user!.username}',
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: AppTheme.white.withOpacity(0.9),
+                    ),
+                  ),
+
+                const SizedBox(height: 8),
+
                 // User Role
                 Container(
                   padding: const EdgeInsets.symmetric(
@@ -262,7 +273,9 @@ class _EnhancedProfileScreenState extends State<EnhancedProfileScreen>
                   child: Text(
                     user?.role == 'doctor'
                         ? (isRTL ? 'طبيب' : 'Doctor')
-                        : (isRTL ? 'مريض' : 'Patient'),
+                        : user?.role == 'admin'
+                            ? (isRTL ? 'مشرف' : 'Admin')
+                            : (isRTL ? 'مريض' : 'Patient'),
                     style: const TextStyle(
                       fontSize: 14,
                       color: AppTheme.white,

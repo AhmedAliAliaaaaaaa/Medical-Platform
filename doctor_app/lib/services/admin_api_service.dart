@@ -134,6 +134,27 @@ class AdminApiService {
     return (data['patients'] ?? data['results'] ?? []) as List<dynamic>;
   }
 
+  static Future<List<dynamic>> getAdminUsers() async {
+    final response = await BaseApiService.get('/admin/admin-users/');
+    final data = BaseApiService.handleResponse(response);
+    return (data['admins'] ?? []) as List<dynamic>;
+  }
+
+  static Future<void> resetAdminPassword({
+    required int userId,
+    required String newPassword,
+    required String confirmPassword,
+  }) async {
+    final response = await BaseApiService.post(
+      '/admin/admin-users/$userId/reset-password/',
+      {
+        'new_password1': newPassword,
+        'new_password2': confirmPassword,
+      },
+    );
+    BaseApiService.handleResponse(response);
+  }
+
   // Get Pending Doctors (alias for getPendingDoctorApplications)
   static Future<List<dynamic>> getPendingDoctors() async {
     return getPendingDoctorApplications();

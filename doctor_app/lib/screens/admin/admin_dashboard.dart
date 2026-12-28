@@ -55,6 +55,7 @@ class _AdminDashboardState extends State<AdminDashboard>
   late final Animation<Offset> _slideAnimation;
   late final ScrollController _scrollController;
   String? _userName; // اسم المشرف للترحيب
+  String? _username;
 
   Timer? _autoRefreshTimer;
 
@@ -126,6 +127,7 @@ class _AdminDashboardState extends State<AdminDashboard>
         completedCases = (data['completed_cases'] ?? 0) as int;
         pendingCases = (data['pending_cases'] ?? 0) as int;
         _userName = user['first_name'] ?? user['username'] ?? 'المشرف';
+        _username = user['username']?.toString();
 
         // بيانات إضافية
         recentCases = casesData['recent_cases'] ?? [];
@@ -160,6 +162,7 @@ class _AdminDashboardState extends State<AdminDashboard>
         completedCases = 20;
         pendingCases = 8;
         _userName = 'المشرف';
+        _username = null;
 
         // بيانات تجريبية
         recentCases = [
@@ -578,6 +581,16 @@ class _AdminDashboardState extends State<AdminDashboard>
               color: Colors.white,
             ),
           ),
+          if (_username?.isNotEmpty == true) ...[
+            const SizedBox(height: AdminConstants.spacingSmall),
+            Text(
+              'اسم المستخدم: @$_username',
+              style: const TextStyle(
+                fontSize: 14,
+                color: Colors.white,
+              ),
+            ),
+          ],
         ],
       ),
     );
@@ -891,6 +904,16 @@ class _AdminDashboardState extends State<AdminDashboard>
                       color: Colors.white,
                     ),
                   ),
+                  if (_username?.isNotEmpty == true) ...[
+                    const SizedBox(height: 4),
+                    Text(
+                      '@$_username',
+                      style: const TextStyle(
+                        fontSize: 13,
+                        color: Colors.white70,
+                      ),
+                    ),
+                  ],
                 ],
               ),
             ),

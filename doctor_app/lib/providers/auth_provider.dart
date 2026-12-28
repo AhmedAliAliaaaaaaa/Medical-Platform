@@ -53,6 +53,8 @@ class AuthProvider with ChangeNotifier {
         } else if (userType == 'doctor') {
           _user = User.fromJson(userData);
           _doctor = Doctor.fromJson(userData);
+        } else if (userType == 'admin') {
+          _user = User.fromJson(userData);
         }
         notifyListeners();
       }
@@ -371,6 +373,8 @@ class AuthProvider with ChangeNotifier {
           } else if (userType == 'doctor') {
             _user = User.fromJson(userData);
             _doctor = Doctor.fromJson(userData);
+          } else if (userType == 'admin') {
+            _user = User.fromJson(userData);
           }
           notifyListeners();
         } catch (jsonError) {
