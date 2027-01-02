@@ -1,4 +1,5 @@
 {% load i18n %}
+{% get_current_language as LANGUAGE_CODE %}
 <header class="medical-header" style="background-color: rgb(199, 234, 255);">
     <div class="header-container">
         <a href="{% url 'core:home' %}" class="header-brand">
@@ -46,6 +47,10 @@
                         </button>
                     </form>
                 {% else %}
+                    <a href="{% url 'core:home' %}#public-services" class="btn btn-outline btn-sm">
+                        <i class="fas fa-compass"></i>
+                        {% if LANGUAGE_CODE == 'ar' %}تصفح كزائر{% else %}Browse as guest{% endif %}
+                    </a>
                     <a href="{% url 'accounts:login' %}" class="btn btn-ghost btn-sm">
                         <i class="fas fa-sign-in-alt"></i>
                         {% trans "تسجيل الدخول" %}

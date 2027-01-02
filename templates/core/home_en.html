@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}Medical Platform - Public Services{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+  <div class="container">
+    <div class="hero-content">
+      <h1 class="hero-title">
+        <i class="fas fa-heartbeat"></i>
+        Medical Platform
+      </h1>
+      <p class="hero-subtitle">
+        Explore our public service information. Create an account before requesting care.
+      </p>
+      <div class="hero-buttons">
+        {% if not user.is_authenticated %}
+          <a href="#public-services" class="btn-hero btn-info-hero">
+            <i class="fas fa-compass"></i>
+            Browse as guest
+          </a>
+          <a href="{% url 'accounts:register' %}" class="btn-hero btn-primary-hero">
+            <i class="fas fa-user-plus"></i>
+            Register
+          </a>
+          <a href="{% url 'accounts:login' %}" class="btn-hero btn-success-hero">
+            <i class="fas fa-sign-in-alt"></i>
+            Log in
+          </a>
+        {% elif user.user_type == 'patient' %}
+          <a href="{% url 'patients:dashboard' %}" class="btn-hero btn-primary-hero">
+            <i class="fas fa-user"></i>
+            Patient dashboard
+          </a>
+        {% elif user.user_type == 'doctor' %}
+          <a href="{% url 'doctors:dashboard' %}" class="btn-hero btn-primary-hero">
+            <i class="fas fa-user-md"></i>
+            Doctor dashboard
+          </a>
+        {% elif user.user_type == 'admin' %}
+          <a href="{% url 'admin_panel:dashboard' %}" class="btn-hero btn-primary-hero">
+            <i class="fas fa-cog"></i>
+            Admin dashboard
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features-section" id="public-services">
+  <div class="container">
+    <div class="section-title">
+      <h2>Our services</h2>
+      <p>Browse general service information without sharing personal or health information.</p>
+    </div>
+    <div class="row">
+      <div class="col-lg-4 col-md-6 mb-4">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-user-md"></i></div>
+          <h4>Medical consultations</h4>
+          <p>Learn how patients can connect with qualified doctors after creating an account.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 mb-4">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-calendar-check"></i></div>
+          <h4>Appointments</h4>
+          <p>Appointment requests and private appointment details are available to registered users only.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 mb-4">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-heartbeat"></i></div>
+          <h4>Health follow-up</h4>
+          <p>Personal records, test results, and consultation history stay protected behind sign-in.</p>
+        </div>
+      </div>
+    </div>
+    <div class="alert alert-info" role="note">
+      Visitors can browse public information only. Do not send health information before registering and signing in.
+    </div>
+  </div>
+</section>
+{% endblock %}

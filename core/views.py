@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect
 from django.views.generic import TemplateView, CreateView
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 from django.db.models import Count
 from django.utils import translation
 from django.http import HttpResponseRedirect, JsonResponse
@@ -10,6 +11,9 @@ from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_http_methods
 from django.utils.decorators import method_decorator
 from django.views import View
+from rest_framework.decorators import api_view, permission_classes
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.response import Response
 import json
 
 from .models import ContactMessage, FAQ
@@ -17,7 +21,6 @@ from doctors.models import Doctor
 from patients.models import MedicalCase
 from accounts.models import CustomUser
 from core.translation_service import translation_service
-from django.views.decorators.csrf import csrf_exempt
 
 class HomeView(TemplateView):
     def get_template_names(self):
@@ -40,6 +43,7 @@ class HomeView(TemplateView):
 class AboutView(TemplateView):
     template_name = 'core/about.html'
 
+@method_decorator(login_required, name='post')
 class ContactView(CreateView):
     model = ContactMessage
     template_name = 'core/contact.html'
@@ -105,16 +109,15 @@ def set_language(request):
     return response
 
 
-@csrf_exempt
-@require_http_methods(["POST"])
+@api_view(["POST"])
+@permission_classes([IsAuthenticated])
 def api_translate(request):
     """نقطة نهاية ترجمة JSON تحت /api/utils/translate/"""
     try:
-        data = json.loads(request.body)
-        text = data.get('text', '')
-        target_lang = data.get('target_lang', 'en')
-        use_medical_dict = data.get('use_medical_dict', True)
+        text = request.data.get('text', '')
+        target_lang = request.data.get('target_lang', 'en')
+        use_medical_dict = request.data.get('use_medical_dict', True)
         result = translation_service.translate_text(text, target_lang=target_lang, use_medical_dict=use_medical_dict)
-        return JsonResponse(result)
+        return Response(result)
     except Exception as e:
-        return JsonResponse({'success': False, 'error': str(e)}, status=400)
+        return Response({'success': False, 'error': str(e)}, status=400)

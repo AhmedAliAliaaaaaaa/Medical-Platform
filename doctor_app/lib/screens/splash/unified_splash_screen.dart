@@ -205,8 +205,25 @@ class UnifiedSplashScreen extends StatelessWidget {
 }
 
 // ====== Body ======
-class _Body extends StatelessWidget {
+class _Body extends StatefulWidget {
   const _Body();
+
+  @override
+  State<_Body> createState() => _BodyState();
+}
+
+class _BodyState extends State<_Body> {
+  final GlobalKey _servicesKey = GlobalKey();
+
+  void _browseAsGuest() {
+    final servicesContext = _servicesKey.currentContext;
+    if (servicesContext == null) return;
+    Scrollable.ensureVisible(
+      servicesContext,
+      duration: const Duration(milliseconds: 450),
+      curve: Curves.easeInOut,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -216,9 +233,9 @@ class _Body extends StatelessWidget {
       physics: const BouncingScrollPhysics(),
       child: Column(
         children: [
-          _HeroSection(isRTL: isRTL),
+          _HeroSection(isRTL: isRTL, onBrowseAsGuest: _browseAsGuest),
           const SizedBox(height: 8),
-          _ServicesSection(isRTL: isRTL),
+          _ServicesSection(key: _servicesKey, isRTL: isRTL),
           _AboutSection(isRTL: isRTL),
           const SizedBox(height: 24),
         ],
@@ -229,8 +246,12 @@ class _Body extends StatelessWidget {
 
 // ========== Hero Section ==========
 class _HeroSection extends StatelessWidget {
-  const _HeroSection({required this.isRTL});
+  const _HeroSection({
+    required this.isRTL,
+    required this.onBrowseAsGuest,
+  });
   final bool isRTL;
+  final VoidCallback onBrowseAsGuest;
 
   @override
   Widget build(BuildContext context) {
@@ -292,6 +313,24 @@ class _HeroSection extends StatelessWidget {
                     _ChipTag(label: 'Secure'),
                     _ChipTag(label: 'Pro Doctors'),
                   ],
+                ),
+                const SizedBox(height: 20),
+                ElevatedButton.icon(
+                  onPressed: onBrowseAsGuest,
+                  icon: const Icon(Icons.explore_outlined),
+                  label: Text(isRTL ? 'تصفح كزائر' : 'Browse as guest'),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: kPrimaryBlue,
+                    foregroundColor: Colors.white,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  isRTL
+                      ? 'عرض الخدمات متاح للجميع، وتحتاج الاستشارات والحالات إلى التسجيل.'
+                      : 'Service information is public; consultations and cases require registration.',
+                  style: kBody.copyWith(fontSize: 13),
+                  textAlign: TextAlign.center,
                 ),
               ],
             ),
@@ -356,7 +395,7 @@ class _ChipTag extends StatelessWidget {
 
 // ========== Services Section ==========
 class _ServicesSection extends StatelessWidget {
-  const _ServicesSection({required this.isRTL});
+  const _ServicesSection({super.key, required this.isRTL});
   final bool isRTL;
 
   @override
