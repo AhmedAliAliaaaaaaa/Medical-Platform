@@ -5,6 +5,61 @@ import 'auth/login_screen.dart';
 
 enum GuestDashboardRole { patient, doctor }
 
+class GuestDashboardRoleSelectionScreen extends StatelessWidget {
+  const GuestDashboardRoleSelectionScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final isArabic = context.watch<LanguageProvider>().isArabic;
+
+    void openPreview(GuestDashboardRole role) {
+      Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (_) => GuestDashboardPreviewScreen(role: role),
+        ),
+      );
+    }
+
+    return Directionality(
+      textDirection: isArabic ? TextDirection.rtl : TextDirection.ltr,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(isArabic ? 'الدخول كزائر' : 'Enter as a guest'),
+        ),
+        body: ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            Text(
+              isArabic
+                  ? 'اختر نوع اللوحة لمعاينتها دون تسجيل دخول. لا تظهر بيانات خاصة، ويتطلب استخدام الخدمات تسجيل الدخول.'
+                  : 'Choose a dashboard to preview without signing in. No private data is shown, and using services requires login.',
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 16),
+            for (final role in GuestDashboardRole.values)
+              Card(
+                child: ListTile(
+                  leading: Icon(
+                    role == GuestDashboardRole.patient
+                        ? Icons.person_outline
+                        : Icons.medical_services_outlined,
+                  ),
+                  title: Text(
+                    role == GuestDashboardRole.patient
+                        ? (isArabic ? 'معاينة المريض' : 'Patient preview')
+                        : (isArabic ? 'معاينة الطبيب' : 'Doctor preview'),
+                  ),
+                  trailing: const Icon(Icons.arrow_forward),
+                  onTap: () => openPreview(role),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class GuestDashboardPreviewScreen extends StatelessWidget {
   const GuestDashboardPreviewScreen({
     super.key,
@@ -47,8 +102,12 @@ class GuestDashboardPreviewScreen extends StatelessWidget {
         appBar: AppBar(
           title: Text(
             isPatient
-                ? (isArabic ? 'معاينة لوحة المريض' : 'Patient dashboard preview')
-                : (isArabic ? 'معاينة لوحة الطبيب' : 'Doctor dashboard preview'),
+                ? (isArabic
+                    ? 'معاينة لوحة المريض'
+                    : 'Patient dashboard preview')
+                : (isArabic
+                    ? 'معاينة لوحة الطبيب'
+                    : 'Doctor dashboard preview'),
           ),
         ),
         body: ListView(
@@ -80,7 +139,8 @@ class GuestDashboardPreviewScreen extends StatelessWidget {
             FilledButton.icon(
               onPressed: requireLogin,
               icon: const Icon(Icons.login),
-              label: Text(isArabic ? 'تسجيل الدخول للمتابعة' : 'Log in to continue'),
+              label: Text(
+                  isArabic ? 'تسجيل الدخول للمتابعة' : 'Log in to continue'),
             ),
           ],
         ),

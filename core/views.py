@@ -40,6 +40,9 @@ class HomeView(TemplateView):
         ).order_by('-rating')[:6]
         return context
 
+class GuestEntryView(TemplateView):
+    template_name = 'core/guest_entry.html'
+
 class AboutView(TemplateView):
     template_name = 'core/about.html'
 

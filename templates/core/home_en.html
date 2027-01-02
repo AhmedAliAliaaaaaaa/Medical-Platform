@@ -17,17 +17,9 @@
       </p>
       <div class="hero-buttons">
         {% if not user.is_authenticated %}
-          <a href="#public-services" class="btn-hero btn-info-hero">
+          <a href="{% url 'core:guest_entry' %}" class="btn-hero btn-info-hero">
             <i class="fas fa-compass"></i>
             Browse as guest
-          </a>
-          <a href="{% url 'patients:dashboard' %}" class="btn-hero btn-primary-hero">
-            <i class="fas fa-user"></i>
-            Patient dashboard preview
-          </a>
-          <a href="{% url 'doctors:dashboard' %}" class="btn-hero btn-success-hero">
-            <i class="fas fa-user-md"></i>
-            Doctor dashboard preview
           </a>
           <a href="{% url 'accounts:register' %}" class="btn-hero btn-primary-hero">
             <i class="fas fa-user-plus"></i>

@@ -47,7 +47,7 @@
                         </button>
                     </form>
                 {% else %}
-                    <a href="{% url 'core:home' %}#public-services" class="btn btn-outline btn-sm">
+                    <a href="{% url 'core:guest_entry' %}" class="btn btn-outline btn-sm">
                         <i class="fas fa-compass"></i>
                         {% if LANGUAGE_CODE == 'ar' %}تصفح كزائر{% else %}Browse as guest{% endif %}
                     </a>

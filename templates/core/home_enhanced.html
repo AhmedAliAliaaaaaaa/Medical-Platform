@@ -415,17 +415,9 @@
                         <i class="fas fa-sign-in-alt"></i>
                         تسجيل الدخول
                     </a>
-                    <a href="#public-services" class="btn-hero btn-info-hero">
+                    <a href="{% url 'core:guest_entry' %}" class="btn-hero btn-info-hero">
                         <i class="fas fa-compass"></i>
                         تصفح كزائر
-                    </a>
-                    <a href="{% url 'patients:dashboard' %}" class="btn-hero btn-primary-hero">
-                        <i class="fas fa-user"></i>
-                        معاينة لوحة المريض
-                    </a>
-                    <a href="{% url 'doctors:dashboard' %}" class="btn-hero btn-success-hero">
-                        <i class="fas fa-user-md"></i>
-                        معاينة لوحة الطبيب
                     </a>
                 {% else %}
                     {% if user.user_type == 'patient' %}

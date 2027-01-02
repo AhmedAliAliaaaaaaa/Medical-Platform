@@ -214,22 +214,10 @@ class _Body extends StatefulWidget {
 }
 
 class _BodyState extends State<_Body> {
-  final GlobalKey _servicesKey = GlobalKey();
-
   void _browseAsGuest() {
-    final servicesContext = _servicesKey.currentContext;
-    if (servicesContext == null) return;
-    Scrollable.ensureVisible(
-      servicesContext,
-      duration: const Duration(milliseconds: 450),
-      curve: Curves.easeInOut,
-    );
-  }
-
-  void _openDashboardPreview(GuestDashboardRole role) {
     Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (_) => GuestDashboardPreviewScreen(role: role),
+        builder: (_) => const GuestDashboardRoleSelectionScreen(),
       ),
     );
   }
@@ -244,13 +232,7 @@ class _BodyState extends State<_Body> {
         children: [
           _HeroSection(isRTL: isRTL, onBrowseAsGuest: _browseAsGuest),
           const SizedBox(height: 8),
-          _ServicesSection(key: _servicesKey, isRTL: isRTL),
-          _GuestDashboardsSection(
-            isRTL: isRTL,
-            onPatientTap: () =>
-                _openDashboardPreview(GuestDashboardRole.patient),
-            onDoctorTap: () => _openDashboardPreview(GuestDashboardRole.doctor),
-          ),
+          _ServicesSection(isRTL: isRTL),
           _AboutSection(isRTL: isRTL),
           const SizedBox(height: 24),
         ],
@@ -410,13 +392,12 @@ class _ChipTag extends StatelessWidget {
 
 // ========== Services Section ==========
 class _ServicesSection extends StatelessWidget {
-  const _ServicesSection({super.key, required this.isRTL});
+  const _ServicesSection({required this.isRTL});
   final bool isRTL;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      key: const Key('services'),
       color: Colors.white,
       padding: const EdgeInsets.all(kPagePadding),
       child: Column(
@@ -470,60 +451,6 @@ class _ServicesSection extends StatelessWidget {
                 ],
               );
             },
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _GuestDashboardsSection extends StatelessWidget {
-  const _GuestDashboardsSection({
-    required this.isRTL,
-    required this.onPatientTap,
-    required this.onDoctorTap,
-  });
-
-  final bool isRTL;
-  final VoidCallback onPatientTap;
-  final VoidCallback onDoctorTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      color: const Color(0xFFF8FAFC),
-      padding: const EdgeInsets.all(kPagePadding),
-      child: Column(
-        children: [
-          _SectionHeader(
-            title: isRTL ? 'معاينة اللوحات كزائر' : 'Dashboard previews',
-          ),
-          const SizedBox(height: 12),
-          Text(
-            isRTL
-                ? 'تصفح واجهات المريض والطبيب دون بيانات خاصة؛ يتطلب استخدام أي خدمة تسجيل الدخول.'
-                : 'Preview patient and doctor dashboards without private data. Sign-in is required to use services.',
-            style: kBody.copyWith(fontSize: 14),
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 16),
-          Wrap(
-            spacing: 12,
-            runSpacing: 12,
-            alignment: WrapAlignment.center,
-            children: [
-              OutlinedButton.icon(
-                onPressed: onPatientTap,
-                icon: const Icon(Icons.person_outline),
-                label: Text(isRTL ? 'لوحة المريض' : 'Patient dashboard'),
-              ),
-              OutlinedButton.icon(
-                onPressed: onDoctorTap,
-                icon: const Icon(Icons.medical_services_outlined),
-                label: Text(isRTL ? 'لوحة الطبيب' : 'Doctor dashboard'),
-              ),
-            ],
           ),
         ],
       ),
