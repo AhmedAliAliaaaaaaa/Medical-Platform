@@ -21,6 +21,20 @@ class VisitorAccessTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'Browse as guest')
 
+    def test_guest_dashboards_are_empty_previews_and_actions_require_login(self):
+        for route_name in ('patients:dashboard', 'doctors:dashboard'):
+            with self.subTest(route=route_name):
+                dashboard_url = reverse(route_name)
+                response = self.client.get(dashboard_url)
+
+                self.assertEqual(response.status_code, 200)
+                self.assertContains(response, 'وضع الزائر')
+                self.assertContains(response, reverse('accounts:login'))
+
+                action_response = self.client.post(dashboard_url)
+                self.assertEqual(action_response.status_code, 302)
+                self.assertIn(reverse('accounts:login'), action_response['Location'])
+
     def test_guest_cannot_submit_contact_message(self):
         response = self.client.post(
             reverse('core:contact'),

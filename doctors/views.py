@@ -42,6 +42,18 @@ class DoctorDashboardView(TemplateView):
     def dispatch(self, request, *args, **kwargs):
         # إذا لم يكن المستخدم مسجل دخول، حوله لصفحة تسجيل الدخول
         if not request.user.is_authenticated:
+            if request.method in ('GET', 'HEAD'):
+                return render(request, 'core/guest_dashboard.html', {
+                    'guest_role': 'doctor',
+                    'guest_actions': [
+                        {'icon': 'inbox', 'label_ar': 'الحالات المتاحة', 'label_en': 'Available cases'},
+                        {'icon': 'reply', 'label_ar': 'الرد على الحالات', 'label_en': 'Respond to cases'},
+                        {'icon': 'calendar-alt', 'label_ar': 'المواعيد', 'label_en': 'Appointments'},
+                        {'icon': 'comments', 'label_ar': 'الرسائل', 'label_en': 'Messages'},
+                        {'icon': 'wallet', 'label_ar': 'الأرباح', 'label_en': 'Earnings'},
+                        {'icon': 'user-circle', 'label_ar': 'الملف الشخصي', 'label_en': 'Profile'},
+                    ],
+                })
             return redirect('accounts:login')
         
         # إذا لم يكن طبيب، حوله للصفحة الرئيسية

@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+
+{% block title %}
+  {% if guest_role == 'patient' %}
+    {% if LANGUAGE_CODE == 'ar' %}معاينة لوحة المريض{% else %}Patient dashboard preview{% endif %}
+  {% else %}
+    {% if LANGUAGE_CODE == 'ar' %}معاينة لوحة الطبيب{% else %}Doctor dashboard preview{% endif %}
+  {% endif %}
+{% endblock %}
+
+{% block content %}
+<section class="container py-5">
+  <div class="text-center mb-4">
+    <span class="badge text-bg-info">
+      {% if LANGUAGE_CODE == 'ar' %}وضع الزائر{% else %}Guest preview{% endif %}
+    </span>
+    <h1 class="mt-3">
+      {% if guest_role == 'patient' %}
+        {% if LANGUAGE_CODE == 'ar' %}لوحة المريض{% else %}Patient dashboard{% endif %}
+      {% else %}
+        {% if LANGUAGE_CODE == 'ar' %}لوحة الطبيب{% else %}Doctor dashboard{% endif %}
+      {% endif %}
+    </h1>
+    <p class="lead">
+      {% if LANGUAGE_CODE == 'ar' %}
+        هذه معاينة عامة بلا سجلات أو بيانات شخصية. سجّل الدخول لفتح الخدمات.
+      {% else %}
+        This is a public preview with no records or personal data. Log in to use services.
+      {% endif %}
+    </p>
+  </div>
+
+  <div class="row g-3">
+    {% for action in guest_actions %}
+      <div class="col-sm-6 col-lg-4">
+        <a href="{% url 'accounts:login' %}" class="card h-100 text-decoration-none shadow-sm">
+          <div class="card-body d-flex align-items-center gap-3">
+            <i class="fas fa-{{ action.icon }} fa-2x text-primary" aria-hidden="true"></i>
+            <span class="fw-semibold">
+              {% if LANGUAGE_CODE == 'ar' %}{{ action.label_ar }}{% else %}{{ action.label_en }}{% endif %}
+            </span>
+            <i class="fas fa-lock ms-auto text-muted" aria-hidden="true"></i>
+          </div>
+        </a>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="alert alert-warning mt-4" role="note">
+    {% if LANGUAGE_CODE == 'ar' %}
+      الضغط على أي خدمة يتطلب تسجيل الدخول. لا تعرض المعاينة أي معلومات صحية أو خاصة.
+    {% else %}
+      Selecting any service requires sign-in. This preview shows no health or private information.
+    {% endif %}
+  </div>
+
+  <div class="text-center">
+    <a href="{% url 'core:home' %}" class="btn btn-outline-secondary">
+      {% if LANGUAGE_CODE == 'ar' %}العودة إلى الرئيسية{% else %}Back to home{% endif %}
+    </a>
+  </div>
+</section>
+{% endblock %}

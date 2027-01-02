@@ -26,6 +26,21 @@ class PatientRequiredMixin(LoginRequiredMixin):
 
 class PatientDashboardView(PatientRequiredMixin, TemplateView):
     template_name = 'patients/dashboard.html'
+
+    def dispatch(self, request, *args, **kwargs):
+        if not request.user.is_authenticated and request.method in ('GET', 'HEAD'):
+            return render(request, 'core/guest_dashboard.html', {
+                'guest_role': 'patient',
+                'guest_actions': [
+                    {'icon': 'folder-open', 'label_ar': 'حالاتي', 'label_en': 'My cases'},
+                    {'icon': 'plus-circle', 'label_ar': 'إنشاء حالة', 'label_en': 'Create a case'},
+                    {'icon': 'user-md', 'label_ar': 'الاستشارات', 'label_en': 'Consultations'},
+                    {'icon': 'calendar-alt', 'label_ar': 'المواعيد', 'label_en': 'Appointments'},
+                    {'icon': 'comments', 'label_ar': 'الرسائل', 'label_en': 'Messages'},
+                    {'icon': 'user-circle', 'label_ar': 'الملف الشخصي', 'label_en': 'Profile'},
+                ],
+            })
+        return super().dispatch(request, *args, **kwargs)
     
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
